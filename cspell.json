@@ -7,7 +7,8 @@
     "linuxserver",
     "LSIO",
     "Nerdbank",
-    "ptr"
+    "ptr",
+    "Qodo"
   ],
   "ignorePaths": [
     "**/bin/**",

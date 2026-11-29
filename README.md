@@ -67,19 +67,21 @@ Use [GitHub Discussions][discussions-link] for questions, and create a [GitHub I
 
 The third-party tools, libraries, and actions this project depends on.
 
-| Tool | Role |
-| --- | --- |
-| [.NET SDK][dotnet-link] | Development platform installed in the image. |
-| [actionlint][actionlint-link] | GitHub Actions workflow linter. |
-| [Coder Code-Server][code-server-link] | VS Code running in a browser. |
-| [cspell][cspell-link] | Spell checker. |
-| [Docker][docker-link] | Container build and runtime platform. |
-| [editorconfig-checker][editorconfig-checker-link] | Line-ending and whitespace linter. |
-| [GitHub Actions][github-actions-link] | CI and automation runner. |
-| [GitHub Dependabot][dependabot-link] | Dependency update bot. |
-| [LinuxServer.io Code-Server][lsio-code-server-link] | Code-Server container base image. |
-| [markdownlint-cli2][markdownlint-link] | Markdown linter. |
-| [Nerdbank.GitVersioning][nbgv-link] | Version computation from git height. |
+- [.NET SDK][dotnet-link]: Development platform for building .NET applications.
+- [actionlint][actionlint-link]: GitHub Actions workflow linter.
+- [Coder Code-Server][code-server-link]: VS Code running in a browser.
+- [CodeRabbit][coderabbit-link]: AI code review service.
+- [cspell][cspell-link]: Spell checker.
+- [Docker][docker-link]: Container build and runtime platform.
+- [editorconfig-checker][editorconfig-checker-link]: Line-ending and whitespace linter.
+- [GitHub Actions][github-actions-link]: CI and automation runner.
+- [GitHub Copilot][copilot-link]: AI coding assistant and code reviewer.
+- [GitHub Dependabot][dependabot-link]: Dependency update bot.
+- [LinuxServer.io Code-Server][lsio-code-server-link]: Docker image packaging Code-Server.
+- [markdownlint-cli2][markdownlint-link]: Markdown linter.
+- [Nerdbank.GitVersioning][nbgv-link]: Version computation from git height.
+- [Paths Filter][paths-filter-link]: GitHub action that filters jobs by changed paths.
+- [Qodo][qodo-link]: AI code review service.
 
 ## License
 
@@ -115,9 +117,11 @@ Licensed under the [MIT License][license]\
 
 [actionlint-link]: https://github.com/rhysd/actionlint
 [code-server-link]: https://github.com/coder/code-server
+[coderabbit-link]: https://www.coderabbit.ai/
+[copilot-link]: https://github.com/features/copilot
 [cspell-link]: https://cspell.org
 [dependabot-link]: https://github.com/dependabot
-[docker-link]: https://www.docker.com
+[docker-link]: https://www.docker.com/
 [dotnet-link]: https://dotnet.microsoft.com
 [dotnet-support-link]: https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
 [editorconfig-checker-link]: https://github.com/editorconfig-checker/editorconfig-checker
@@ -126,3 +130,5 @@ Licensed under the [MIT License][license]\
 [lsio-code-server-link]: https://github.com/linuxserver/docker-code-server
 [markdownlint-link]: https://github.com/DavidAnson/markdownlint-cli2
 [nbgv-link]: https://github.com/dotnet/Nerdbank.GitVersioning
+[paths-filter-link]: https://github.com/dorny/paths-filter
+[qodo-link]: https://www.qodo.ai/
