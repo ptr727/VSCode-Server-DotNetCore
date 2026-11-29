@@ -1,28 +1,28 @@
-# VSCode-Server-DotNetCore
+# VSCode-Server-DotNetCore <!-- omit from toc -->
 
 This is a Docker image of VSCode Server with the .NET LTS and STS SDKs pre-installed.
 
 The image layers the .NET SDKs onto the [LinuxServer.io Code-Server][lsio-code-server-link] image, which packages [Coder Code-Server][code-server-link].
 
-## Build and Distribution
+## Build and Distribution <!-- omit from toc -->
 
 - **Source Code**: [GitHub][github-link] for source, issues, and CI/CD pipelines.
 - **Versioned Releases**: [GitHub Releases][releases-link] for version-tagged source archives.
 - **Docker Images**: [Docker Hub][docker-hub-link] for the published container images.
 
-### Build Status
+### Build Status <!-- omit from toc -->
 
 [![Release Status][release-status-shield]][actions-link]\
 [![Last Commit][last-commit-shield]][commits-link]
 
-### Releases
+### Releases <!-- omit from toc -->
 
 [![GitHub Release][github-release-shield]][releases-link]\
 [![GitHub Pre-Release][github-pre-release-shield]][releases-link]\
 [![Docker Latest][docker-latest-shield]][docker-hub-link]\
 [![Docker Develop][docker-develop-shield]][docker-hub-link]
 
-### Release Notes
+### Release Notes <!-- omit from toc -->
 
 **Version: 1.1**:
 
@@ -32,19 +32,13 @@ The image layers the .NET SDKs onto the [LinuxServer.io Code-Server][lsio-code-s
 
 See [Release History][history] for complete release notes and older versions.
 
-## Table of Contents
+## Table of Contents <!-- omit from toc -->
 
-- [VSCode-Server-DotNetCore](#vscode-server-dotnetcore)
-  - [Build and Distribution](#build-and-distribution)
-    - [Build Status](#build-status)
-    - [Releases](#releases)
-    - [Release Notes](#release-notes)
-  - [Table of Contents](#table-of-contents)
-  - [Installation](#installation)
-  - [Usage](#usage)
-  - [Questions or Issues](#questions-or-issues)
-  - [3rd Party Tools](#3rd-party-tools)
-  - [License](#license)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Questions or Issues](#questions-or-issues)
+- [3rd Party Tools](#3rd-party-tools)
+- [License](#license)
 
 ## Installation
 
