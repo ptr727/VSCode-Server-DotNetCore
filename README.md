@@ -1,28 +1,28 @@
-# VSCode-Server-DotNetCore
+# VSCode-Server-DotNetCore <!-- omit from toc -->
 
 This is a Docker image of VSCode Server with the .NET LTS and STS SDKs pre-installed.
 
 The image layers the .NET SDKs onto the [LinuxServer.io Code-Server][lsio-code-server-link] image, which packages [Coder Code-Server][code-server-link].
 
-## Build and Distribution
+## Build and Distribution <!-- omit from toc -->
 
 - **Source Code**: [GitHub][github-link] for source, issues, and CI/CD pipelines.
 - **Versioned Releases**: [GitHub Releases][releases-link] for version-tagged source archives.
 - **Docker Images**: [Docker Hub][docker-hub-link] for the published container images.
 
-### Build Status
+### Build Status <!-- omit from toc -->
 
 [![Release Status][release-status-shield]][actions-link]\
 [![Last Commit][last-commit-shield]][commits-link]
 
-### Releases
+### Releases <!-- omit from toc -->
 
 [![GitHub Release][github-release-shield]][releases-link]\
 [![GitHub Pre-Release][github-pre-release-shield]][releases-link]\
 [![Docker Latest][docker-latest-shield]][docker-hub-link]\
 [![Docker Develop][docker-develop-shield]][docker-hub-link]
 
-### Release Notes
+### Release Notes <!-- omit from toc -->
 
 **Version: 1.1**:
 
@@ -32,19 +32,13 @@ The image layers the .NET SDKs onto the [LinuxServer.io Code-Server][lsio-code-s
 
 See [Release History][history] for complete release notes and older versions.
 
-## Table of Contents
+## Table of Contents <!-- omit from toc -->
 
-- [VSCode-Server-DotNetCore](#vscode-server-dotnetcore)
-  - [Build and Distribution](#build-and-distribution)
-    - [Build Status](#build-status)
-    - [Releases](#releases)
-    - [Release Notes](#release-notes)
-  - [Table of Contents](#table-of-contents)
-  - [Installation](#installation)
-  - [Usage](#usage)
-  - [Questions or Issues](#questions-or-issues)
-  - [3rd Party Tools](#3rd-party-tools)
-  - [License](#license)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Questions or Issues](#questions-or-issues)
+- [3rd Party Tools](#3rd-party-tools)
+- [License](#license)
 
 ## Installation
 
@@ -73,19 +67,21 @@ Use [GitHub Discussions][discussions-link] for questions, and create a [GitHub I
 
 The third-party tools, libraries, and actions this project depends on.
 
-| Tool | Role |
-| --- | --- |
-| [.NET SDK][dotnet-link] | Development platform installed in the image. |
-| [actionlint][actionlint-link] | GitHub Actions workflow linter. |
-| [Coder Code-Server][code-server-link] | VS Code running in a browser. |
-| [cspell][cspell-link] | Spell checker. |
-| [Docker][docker-link] | Container build and runtime platform. |
-| [editorconfig-checker][editorconfig-checker-link] | Line-ending and whitespace linter. |
-| [GitHub Actions][github-actions-link] | CI and automation runner. |
-| [GitHub Dependabot][dependabot-link] | Dependency update bot. |
-| [LinuxServer.io Code-Server][lsio-code-server-link] | Code-Server container base image. |
-| [markdownlint-cli2][markdownlint-link] | Markdown linter. |
-| [Nerdbank.GitVersioning][nbgv-link] | Version computation from git height. |
+- [.NET SDK][dotnet-link]: Development platform for building .NET applications.
+- [actionlint][actionlint-link]: GitHub Actions workflow linter.
+- [Coder Code-Server][code-server-link]: VS Code running in a browser.
+- [CodeRabbit][coderabbit-link]: AI code review service.
+- [cspell][cspell-link]: Spell checker.
+- [Docker][docker-link]: Container build and runtime platform.
+- [editorconfig-checker][editorconfig-checker-link]: Line-ending and whitespace linter.
+- [GitHub Actions][github-actions-link]: CI and automation runner.
+- [GitHub Copilot][copilot-link]: AI coding assistant and code reviewer.
+- [GitHub Dependabot][dependabot-link]: Dependency update bot.
+- [LinuxServer.io Code-Server][lsio-code-server-link]: Docker image packaging Code-Server.
+- [markdownlint-cli2][markdownlint-link]: Markdown linter.
+- [Nerdbank.GitVersioning][nbgv-link]: Version computation from git height.
+- [Paths Filter][paths-filter-link]: GitHub action that filters jobs by changed paths.
+- [Qodo][qodo-link]: AI code review service.
 
 ## License
 
@@ -121,9 +117,11 @@ Licensed under the [MIT License][license]\
 
 [actionlint-link]: https://github.com/rhysd/actionlint
 [code-server-link]: https://github.com/coder/code-server
+[coderabbit-link]: https://www.coderabbit.ai/
+[copilot-link]: https://github.com/features/copilot
 [cspell-link]: https://cspell.org
 [dependabot-link]: https://github.com/dependabot
-[docker-link]: https://www.docker.com
+[docker-link]: https://www.docker.com/
 [dotnet-link]: https://dotnet.microsoft.com
 [dotnet-support-link]: https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
 [editorconfig-checker-link]: https://github.com/editorconfig-checker/editorconfig-checker
@@ -132,3 +130,5 @@ Licensed under the [MIT License][license]\
 [lsio-code-server-link]: https://github.com/linuxserver/docker-code-server
 [markdownlint-link]: https://github.com/DavidAnson/markdownlint-cli2
 [nbgv-link]: https://github.com/dotnet/Nerdbank.GitVersioning
+[paths-filter-link]: https://github.com/dorny/paths-filter
+[qodo-link]: https://www.qodo.ai/
