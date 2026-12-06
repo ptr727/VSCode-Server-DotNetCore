@@ -6,7 +6,7 @@ The audit is read-only. It diffs live state against the committed baseline and r
 
 ## Scope
 
-This is a release-model repository. The self-audit covers the `main` and `develop` rulesets, general repository settings, and secret names. Code-project conformance is the job of CI, not of this self-audit. See [GOVERNANCE.md "Branching Model"][governance-branching-model] for the model this baseline encodes.
+This is a `release`-model repository. The self-audit covers the `main` and `develop` rulesets, general repository settings, and secret names. Code-project conformance is the job of CI, not of this self-audit. See [GOVERNANCE.md "Branching Model"][governance-branching-model] for the model this baseline encodes.
 
 ## General Settings and Rulesets
 
