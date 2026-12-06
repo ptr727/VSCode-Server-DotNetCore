@@ -329,7 +329,6 @@ Every repo's GitHub repository details (the About panel) follow a fixed conventi
 ## Repository Layout
 
 - [`AGENTS.md`](./AGENTS.md): the agent entry point, carrying context and delegation rules plus the map to the sections above.
-- [`CLAUDE.md`](./CLAUDE.md): imports `AGENTS.md`, since Claude Code reads `CLAUDE.md` and never `AGENTS.md` on its own. Carries no rule of its own.
 - [`GOVERNANCE.md`](./GOVERNANCE.md), [`CODESTYLE.md`](./CODESTYLE.md), [`WORKFLOW.md`](./WORKFLOW.md), [`OPERATIONS.md`](./OPERATIONS.md), [`AUDIT.md`](./AUDIT.md): the governance, operations, and audit docs. This file is the cross-cutting-rules authority.
 - [`Docker/Dockerfile`](./Docker/Dockerfile): the only build input. It layers the .NET LTS and STS SDKs onto the `lscr.io/linuxserver/code-server:latest` base with `dotnet-install.sh`, installed to `/usr/share/dotnet`. A `main` publish builds it for `linux/amd64` and `linux/arm64`, and a `develop` publish and the CI smoke build for `linux/amd64` only. It takes a single `LABEL_VERSION` build argument, and nothing is compiled from local source.
 - [`Docker/README.md`](./Docker/README.md): the Docker Hub overview, pushed after a `main` publish.
