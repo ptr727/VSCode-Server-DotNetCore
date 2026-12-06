@@ -54,21 +54,47 @@ visible comments, routinely still carries a finding nobody has answered. Treatin
    whose own file table names exactly the changed files covers it, `coverage=table`. That is the
    reading a Copilot round at Balanced review effort gives. Where no round covering the head carries a table of its own, the newest round
    that does stands in as `coverage=carried:table`. Its table has to name exactly the changed files.
-   Either table may leave out an added, modified, or deleted file with no changed line, such as a
-   binary. That holds while some changed file has one.
+   The bound is that file set rather than file recency. The carry exists for a later head that
+   changed those files and drew a round with no table of its own.
+   Either table may leave out an added, modified, renamed, or deleted file with no changed line,
+   such as a binary. That holds while some changed file has one. On a develop -> main promotion, a
+   file that only green Dependabot bumps changed is taken out of that comparison. The head reads
+   `coverage=dependabot`, which satisfies this item, where that covers every changed file or the
+   table names the rest.
    A table stands in only where no Copilot round on the pull request, on any commit, states
    partial coverage. So a pull request that ever had a partial round goes to the maintainer.
+   The review policy owes a Copilot round to some heads, by default those of a pull request into
+   the default branch, a promotion among them. On such a head a file table stays the first route to
+   this item. An attested local pass covers it instead, `coverage=local`, only where no Copilot
+   round covering it states coverage or carries a table of its own. No table above may already
+   stand in, since a carried table is read first. That pass
+   runs at the `frontier` tier over the whole diff against the pull request's base,
+   `main...develop` on a promotion. It holds only where no round on record states partial
+   coverage and the whole review history is in view. No refusal on the head may stand against it.
+   A spent cap waives none of these here, since a Copilot round already covers the head. A head
+   round whose own table names other than exactly the changed files keeps this route closed,
+   since that table says what Copilot read. So does a head no Copilot round covers yet, since
+   that round is still owed.
    `coverage=none` and `coverage=UNKNOWN` leave this item unsatisfied and decide no exit code,
    so read the field rather than the exit.
-   The coverage this item requires is Copilot's, or the attested local pass above, and CodeRabbit
-   and Qodo are advisory. That is because the hub's `docs/pr-reviewer-evaluation.md` "Status"
+   The coverage this item requires is Copilot's, the attested local pass above, or that green
+   Dependabot reading, and CodeRabbit and Qodo are advisory. That is because the hub's `docs/pr-reviewer-evaluation.md` "Status"
    names Copilot the incumbent and says no candidate is a required reviewer. An advisory
    reviewer's absence blocks nothing, while its findings owe item 3 exactly as Copilot's do.
    A review of the head it has started and not finished is not an absence. While a CodeRabbit
    or Qodo check on the head has neither passed nor failed, `merge` refuses as `CHECKS_PENDING`,
    whatever the merge state reads. `wait` holds an attested head then too. A reviewer whose newest
    output is a rate limit posted since the check began posts no review, so its check holds
-   nothing.
+   nothing. The registration grace is not an absence either. A CodeRabbit or Qodo reviewer asked
+   by comment registers its check only after the ask. The grace runs 90 seconds from the latest
+   of the head's push, its last check settling, and its newest trusted review ask. A hosted
+   reviewer's own check, Copilot's included, never counts as that settling. A trusted ask
+   is one from an owner, member, or collaborator. The grace ends early once a CodeRabbit or Qodo
+   check that did not conclude `SKIPPED` begins at or after that ask.
+   Until then `merge` refuses as `CHECKS_PENDING`, on a line naming when the grace ends. `wait`
+   holds an attested head then too.
+   A CodeRabbit or Qodo check can read `success` over a rate limit, and a rate limit is not
+   coverage of the head.
    `pr_review.py`'s `review_on_head` names Copilot's own coverage specifically, not "no review of
    any kind covers this head". An advisory reviewer carrying the exact head under
    `other_reviewed`, with an empty review body and no new threads, is not a missing review. It is
@@ -117,12 +143,21 @@ visible comments, routinely still carries a finding nobody has answered. Treatin
      later one. The attestation counts only from an owner, member, or collaborator, with the marker
      on its own line outside any code span or fence. The attestation's base has to be the one the
      pull request merged into. A local receipt does not count, since removing its worktree deletes
-     it.
+     it. A path `git diff -M100%` against the merge base reports as `R100` needs no read evidence,
+     since no byte of it changed. A Dependabot pull request counts as covered where it changed only
+     dependency manifests and lockfiles and merged into `develop` with its head's checks green.
+     `pr_review.py` reads it off the promotion's commits. Where it reads `coverage=dependabot`,
+     this case is not reached.
+     A change pushed directly to `develop` has no feature pull request. So an attestation published
+     on the promotion counts for each file in the attested head's diff, under the same conditions.
+     Its base is `main`. A Copilot round on the final head is still required, with
+     item 3 closed.
    - Every review thread on the promotion is resolved, and every check passes.
    - `coverage=none` is the only reason `pr_review.py` does not report the promotion ready, read
      from the digest's lines. A `VERDICT WITH NO COUNTED FINDING` headline, exit `50`, is a second
      reason until it is answered under item 3, and not after. A `shapes=HELD` hold is another
-     until its acknowledgment posts under item 4.
+     until its acknowledgment posts under item 4. A `title=HELD` hold is another until the
+     title is corrected, and not after.
 
    The merge then runs with `--match-head-commit` set to the head those were checked on. The
    evidence names each constituent pull request and how its coverage was stated. A
@@ -147,10 +182,11 @@ visible comments, routinely still carries a finding nobody has answered. Treatin
    reading the finding, spot-verify against `gh pr diff` rather than trusting it outright.
    That badge is the only thing that closes a Qodo finding on Qodo's side, and `qodo_open`
    counts the findings without it. Resolving a thread Qodo opened for the finding, or answering
-   it in the conversation, adds no badge. Qodo marks a fixed finding `Resolved` itself, and a
-   disproved one `Dismissed` only when asked. So answer a disproved one with a comment that
-   mentions the Qodo login the digest's remedy line names. It asks Qodo to dismiss that finding
-   by the number the remedy line gives, with the reason.
+   it in the conversation, adds no badge. Qodo marks a fixed finding `Resolved` itself. Whether
+   it marks a disproved one `Dismissed` when asked has not been measured. So answer a disproved
+   one with a comment that mentions the Qodo login the digest's remedy line names. It asks Qodo
+   to dismiss that finding by its title and file location, with the reason, since Qodo cannot
+   map the finding's number.
    Posted as the `--ack` comment "Answering a suppressed finding" states, the one write also
    answers `merge`.
    A Copilot round states its own count of open findings, which the digest reads as
@@ -181,7 +217,8 @@ visible comments, routinely still carries a finding nobody has answered. Treatin
    What closing a finding owes turns on whether it is `pre-existing`, under the classes
    `local-strict-review` "Disposing of Findings" defines, applied here to a PR-hosted finding. A
    `pre-existing` finding on text inside a canonical Markdown unit takes the tracker bullet of
-   outcome 4 of "Every finding ends in a listed outcome" below. Such a unit is one the hub's
+   outcome 4 of "Every finding ends in a listed outcome" below. An observed-data finding there
+   takes that outcome's observed-data bullet instead. Such a unit is one the hub's
    `scripts/canonical_review.py list` names. The tracker bullet applies once per unit rather than once
    per finding. The round gathers that unit's such findings onto the unit's tracker, an open hub
    issue whose title carries the unit key. The change that moves the key retitles it, and
@@ -193,6 +230,7 @@ visible comments, routinely still carries a finding nobody has answered. Treatin
    since a resync writes the whole text there. It declines the finding under
    that section's outcome 2, ownership sitting elsewhere, and files it on the same tracker.
    A finding on an intent unit is filed there too, since the defect is still fixed at the source.
+   An observed-data finding on either kind of unit takes outcome 4's observed-data bullet instead.
    The carrier adapts its own copy of an intent unit meanwhile. Every other finding, a `style`
    remark on untouched text included, takes its own outcome in that section.
 
@@ -209,16 +247,26 @@ visible comments, routinely still carries a finding nobody has answered. Treatin
 4. Every part of a round covering the head that the tooling could not place is answered. The
    digest prints an excerpt of each under `UNPLACED ON THE HEAD` with a fingerprint for the set.
    It reads `shapes=HELD`, and `status` and `wait` exit `50`.
+   - Take an unplaced part that holds observed data while its hold or key still stands. That is
+     one on the head, or one from an earlier round now printed under `REVIEWER OUTPUT NOTED`. No
+     agent acknowledges such a part, nor the rest of its set or key, until the maintainer answers.
+     That holds whatever outcome 4 does with the data. The agent tells the maintainer, or its
+     dispatcher, naming the repository, the pull request, and the kind of data, and nothing finer.
+     It then stops that unit of work. Once the maintainer answers, the agent posts the
+     acknowledgment carrying that answer. Nothing the agent writes quotes or locates the data. That
+     holds ahead of the `REVIEWER OUTPUT NOTED` paragraph below and of "Answering a suppressed
+     finding". A nested label, in a list, a quote, or a placed part, is not such a part. "Answering
+     a suppressed finding" routes it.
    - Read each part whole in the review body, since the excerpt only locates it. Give every item
      in it item 3's outcome: fixed with its SHA, declined with evidence, or listed as pre-existing
      in the pull request body.
-   - Post the outcomes with `pr_review.py comment <number> --repo <owner>/<repo> --fingerprint
-     <fp> --body <outcomes>`. One from an owner, member, or collaborator clears the hold,
+   - Post the outcomes with
+     `uv run --no-project --script scripts/pr_review.py comment "<number>" --repo "<owner>/<repo>" --fingerprint "<fp>" --body "<outcomes>"`. One from an owner, member, or collaborator clears the hold,
      `shapes=ACKNOWLEDGED`. New unplaced text on a new head owes a new acknowledgment.
    - The spelling is a data edit to the matching `scripts/reviewers/*.json` in the hub plus one
      fixture. Whoever acknowledged the part makes it in a pull request of its own, never an issue.
-   - An item that reads as neither a finding nor not one goes to the maintainer with its raw text
-     quoted, per "Escalate to the maintainer when" below.
+   - An item that reads as neither a finding nor not one goes to the maintainer, per "Escalate to
+     the maintainer when" below. Its raw text is quoted unless its part holds observed data.
 
    A part on an earlier round prints under `REVIEWER OUTPUT NOTED` and decides no exit code. So
    does a label nested in a list, a quote, or a placed part. Read that block rather than the
@@ -255,9 +303,12 @@ must have done.
   since an advisory reviewer blocks nothing.
 - **Silence is not evidence, and is never read as one on its own.** A reviewer that has posted
   nothing may not have started yet, or may not cover this repository at all. Or it may have
-  reviewed and had nothing to say. That case posts no comment to read, and Merge Gate item 2
-  describes it as its own ordinary shape. Read the reviews themselves rather than the comments alone, since the third
-  case appears only there.
+  reviewed and had nothing to say. That case opens no thread, and where it leaves its record
+  differs by reviewer. It can be a review with an empty body, the shape Merge Gate item 2 calls
+  ordinary. A CodeRabbit clean pass can leave no review object at all. It then shows only in
+  CodeRabbit's summary comment, as a line saying no actionable comments were generated. That line
+  counts only where the commit range the summary's review details print ends at the current head.
+  So read the reviews and the comments both, since either can hold the third case.
 - **Copilot's absence blocks where no local pass stands in, and is answered elsewhere.**
   Merge Gate item 2 requires Copilot's own coverage of the current head. Where the review policy
   hands the head to a local pass, by default off the default branch, an attested local pass stands
@@ -290,15 +341,33 @@ that says only "open a PR" is not such an instruction.
 Run every `scripts/pr_review.py` command below from a hub checkout. The script is hosted there and
 is never carried into a downstream repository.
 
+On Claude Code, the host-safety installer's allow rule runs a `scripts/pr_review.py` call without
+the auto-mode classifier only where the call matches the rule's text. So run each such command as a
+call of its own, spelled exactly as the skill prints it. That holds for every
+`scripts/pr_review.py` call a fleet skill prints, in this skill or another. Where the hub checkout sits inside the session's working
+directories, a `cd "<hub-checkout>" &&` prefix keeps the match. A `cd` elsewhere may not. A leading
+variable assignment leaves the rule unmatched unless Claude Code counts that variable as known-safe.
+So does a flag between `uv run` and the script, or a script named by an absolute path or a shell
+variable. The classifier then judges the call, and its default rules refuse a merge no human has
+approved. So the spelling is owed on the first call. A call refused anyway is a refused write
+under `GOVERNANCE.md` "Repository Boundaries and Write Safety", reported rather than re-spelled.
+On Claude Code, where the executor restricts uv's cache writes, the cache variable that restriction
+needs is such an assignment. So every call there reaches the classifier. A call that merges or
+deletes is then reported to the maintainer as a blocked write rather than run. Those calls are
+`merge`, `cleanup <number>`, and `cleanup --sweep --apply`. They are the writes the classifier is
+known to refuse, a merge even with its gate met and a branch delete on some days. So running one there is a
+write fired to see whether it passes, which `GOVERNANCE.md` "Repository Boundaries and Write Safety" forbids. Any other call there runs, and one the classifier refuses is the refused
+write above.
+
 Run `local-strict-review` against the branch's current diff before every push this loop makes. The pass is owed before the push that opens the pull request in step 1 and each one after it. It is owed whatever finding a push answers and whether or not the branch was reviewed once already. A push that delivers content no pass has read is the case the rule is about. So a re-push of a tree a recorded pass already covers needs no second pass. That is because the receipt is keyed on the branch's net content rather than on its commit series. A rebase that leaves the tree alone keeps the receipt only while the merge base holds. Rebasing onto a target that has moved retires the receipt although no file changed. That push owes a pass like any other. Follow that skill's own ordering and record each pass, which is what a capture point reads. The hub's own `pre-push` hook is one, and a repository has none until such a hook is carried to it. A push that hook refuses, where one is present, is the gate working rather than an obstacle to route around. That skill's refusal table says what each refusal means and what clears it.
 
 1. Push changes to the PR branch and open the pull request when it does not exist. Once the push
-   lands, run `uv run --no-project --script scripts/pr_review.py attest <number> --repo <owner>/<repo> --checkout <worktree>`.
+   lands, run `uv run --no-project --script scripts/pr_review.py attest "<number>" --repo "<owner>/<repo>" --checkout "<worktree>"`.
    `attest` refuses unless the checkout is the pushed head and a recorded pass covers that head.
    Attest after every push a recorded pass covers, the opening push included. The comment `attest`
    posts is the record Merge Gate item 2's promotion case reads, since the receipt goes when its
    worktree does.
-2. Run `uv run --no-project --script scripts/pr_review.py status <number> --repo <owner>/<repo>` once in the foreground and read its output.
+2. Run `uv run --no-project --script scripts/pr_review.py status "<number>" --repo "<owner>/<repo>"` once in the foreground and read its output.
 3. Send each request the repository's review policy asks for, which step 4's `wait` is what does.
    Under the hub's default that is one Copilot round, on the head of a pull request into the default
    branch. A promotion is one such pull request. Auto-trigger is unreliable, so `wait` fills a
@@ -312,7 +381,7 @@ Run `local-strict-review` against the branch's current diff before every push th
    the request set. Something in the request set is the condition the recovery below clears. An error refusal whose run log reads transient is
    the exception, owed one re-request per Merge Gate item 2. Requesting in the pull request UI is
    the maintainer's route rather than this loop's.
-4. Run a bounded `uv run --no-project --script scripts/pr_review.py wait <number> --repo <owner>/<repo>` in a background process and read its terminal output.
+4. Run a bounded `uv run --no-project --script scripts/pr_review.py wait "<number>" --repo "<owner>/<repo>"` in a background process and read its terminal output.
    A completed review raising **no findings** is a valid terminal outcome, so do not re-trigger it
    or read silence as a missing review. A review whose body says it declined to review is the one
    exception, and it is terminal the other way. Nothing follows it, and re-requesting the same
@@ -334,9 +403,16 @@ is not a stopping condition here, and neither is patience running out. Reporting
 PR was opened is an early exit unless the maintainer explicitly instructed the agent not to
 monitor or drive its review.
 
-After an authorized merge, run the `repo-worktree` post-merge cleanup procedure unless the user explicitly asks to retain the checkout or branch. For a merge into `develop` that procedure is `uv run --no-project --script scripts/pr_review.py cleanup <number> --repo <owner>/<repo> --checkout <base-clone>`, run from a hub checkout. The pull request loop is incomplete while its finished worktree or local task branch remains. A promotion branch merged into `main` is the exception, which `repo-worktree` leaves for its sweep. The loop is also incomplete until the base clone returns to fetched and fast-forwarded `develop`.
+After an authorized merge, run the `repo-worktree` post-merge cleanup procedure unless the user explicitly asks to retain the checkout or branch. For a merge into `develop` that procedure is `uv run --no-project --script scripts/pr_review.py cleanup "<number>" --repo "<owner>/<repo>" --checkout ~/repos/"<Repo>"`, run from a hub checkout. In that command `~/repos/<Repo>` is the convention layout, and a machine not yet migrated passes its actual primary clone instead. The pull request loop is incomplete while its finished worktree or local task branch remains. A conflicted promotion's branch merged into `main` takes the same command, run on the promotion pull request. The loop is also incomplete until the base clone returns to fetched and fast-forwarded `develop`.
 
 ## Every finding ends in a listed outcome
+
+A finding that committed text holds observed data takes outcome 4's observed-data bullet,
+whatever its class, ahead of every other outcome. That applies once the data is confirmed as
+observed. A value the repository constructed is disproved under outcome 2 instead. So is a
+value outside the rule's scope, such as a date, an amount, a balance, or a private-range IP
+address. `GOVERNANCE.md` "Representative Data in Agent-Authored Text" bounds only what its first
+bullet calls identifying data.
 
 1. **Real, so fix it, and fix the class rather than the instance.** A reviewer samples rather
    than enumerates, so sweep for the finding's siblings before replying. Fix each one sitting
@@ -371,13 +447,33 @@ After an authorized merge, run the `repo-worktree` post-merge cleanup procedure 
    and say so, rather than treating the intention to ask as the asking.
 4. **Deferred past this pull request, or on text it did not touch, so record it by its class.**
    An `introduced` finding fixable here and deliberately left as is takes outcome 3 instead.
-   An `introduced` finding leads to an issue only where `pr-review-conduct` "Triaging findings"
-   or the last bullet below says so. A spent edit budget hands any other `introduced` finding to this pull request's review loop, never past the
+   An `introduced` finding leads to an issue only where the last bullet below says so. A spent edit budget hands any other `introduced` finding to this pull request's review loop, never past the
    pull request. An edge case on code this change wrote is `introduced`. Where `GOVERNANCE.md`
    "Trust Boundaries and Hardening Effort" lets it earn a fix or an issue, it takes the fix.
    Otherwise it is declined under outcome 2 with that section's reason.
    The class is the one `local-strict-review` "Disposing of Findings" defines, and the first
    bullet that fits decides:
+   - A finding that committed text holds observed data takes the route `GOVERNANCE.md`
+     "Representative Data in Agent-Authored Text" sets, and the first case that fits decides.
+     Sweep for its siblings as outcome 1 does, since a reviewer samples, and give each one the
+     route its own case sets. Read the visibility live. Data no pushed commit holds is removed from the unpushed commits
+     before the push, and needs no record. A spent edit budget does not end that case, since the
+     push waits on it. Two kinds are escalated per "Escalate to the maintainer when", and their
+     threads stay open. One is data in a public repository's pushed history, the hub's included.
+     The other is data in a carrying repository's copy of hub-authored text. In a private repository, pushed data is
+     replaced here, even in a file this change does not otherwise touch. Where the current text
+     no longer holds it, nothing is replaced, and the record below is still owed. On a develop ->
+     main promotion pull request, a replacement lands in a feature pull request of its own, with
+     its record. Where nothing is replaced, the record goes in the promotion's own body. Its body line goes under an `Observed data recorded` heading with the location
+     and the kind, never the value. Where another pull request's review raised it, the line names
+     that one too. The pull request holding the record takes the `history-data` label, and so
+     does the one whose review raised it. Where the repository lacks that label, the maintainer is
+     told. A thread raising a recorded finding is answered with a pointer to its body line and
+     resolved. Every observed secret also goes to the maintainer for revocation, whatever else its
+     case requires, naming only the repository and the kind of data. A seat that cannot reach the
+     maintainer hands that notice to whoever dispatched it. The notice is not an escalation, so it
+     stops nothing, and its case's own route continues. A seat with no dispatcher lists it in its
+     final report, never in a handoff issue.
    - A local pass before the push that opens the pull request can raise a `pre-existing`
      correctness defect in a file the diff already touches. That defect is fixed here under
      outcome 1. That covers wrong behavior and a false or unfollowable instruction, and not a
@@ -396,7 +492,10 @@ After an authorized merge, run the `repo-worktree` post-merge cleanup procedure 
      as its own issue, labeled `pre-existing`. Such a finding names an input or a state and the
      wrong output or the crash it produces. Its body line goes under a `Pre-existing findings,
      filed` heading and links that issue. A thread raising it is answered with that issue's link
-     and resolved.
+     and resolved. Where its class has other sites, that one issue names each. An open issue for that class takes the new sites instead of a new one, unless a
+     fix for it is already merged or claimed.
+     A near-duplicate with no defect behind it is a consolidation finding, which the dropped
+     bullet below takes.
    - A `style`, wording, consolidation, or restatement finding on text this change did not touch
      is dropped. It gets one line under a `Dropped findings` heading and nothing else. It gets no
      decline text, no issue, and no reply beyond a pointer to that line, which resolves any
@@ -414,7 +513,7 @@ After an authorized merge, run the `repo-worktree` post-merge cleanup procedure 
      a blocker filed elsewhere. A deferral noted only in a thread is lost the
      moment the PR merges, so each of these leaves its record where its outcome says.
 
-   The body keeps every other unfiled `pre-existing` line, the fifth bullet's, under one
+   The body keeps every other unfiled `pre-existing` line, the "Any other" bullet's, under one
    heading, `Pre-existing findings, not filed`. Each line under these headings carries its
    location and its class. The headings stay apart from the open `introduced` findings a spent
    edit budget puts in the body, per `local-strict-review` "Disposing of Findings". A reviewer's
@@ -455,8 +554,9 @@ never against its confidence label. Classify before responding:
 - **Design finding that `GOVERNANCE.md` "Design Before Code" backs**, such as logic an existing
   helper provides or a per-site fix for a class seen elsewhere. It is not an architectural
   opinion. Fix it, extending the existing helper where this repository holds it, and move the
-  class's sites in the touched files onto it. File the other sites as one issue naming each, and
-  an extension a helper in another repository needs as an issue in that repository.
+  class's sites in the touched files onto it. The other sites take outcome 1's class sweep, as
+  any sibling does. An extension a helper in another
+  repository needs takes outcome 4's last bullet.
 - **Style or convention**. If the cited rule matches the existing tree, fix the code. If the rule
   contradicts the tree or industry norm, **fix the rule, not the code**. Take such a rule to the
   maintainer (outcome 5) rather than bouncing the same code across rounds.
@@ -466,7 +566,12 @@ never against its confidence label. Classify before responding:
 ## Answering a suppressed finding
 
 A suppressed finding has no thread and no resolved or unresolved state, so an answer needs to
-carry its own context. Quote the finding with its `file:line` anchor and enough of the reviewer's
+carry its own context. An observed-data finding is the exception. A `REVIEWER OUTPUT NOTED` key
+for a part Merge Gate item 4's lead bullet covers takes no answer until the maintainer answers, per
+Merge Gate item 4. Otherwise an
+observed-data finding's answer names only the kind of data, per outcome 4's observed-data bullet.
+It reads `Listed in the body` for a recorded one and `Awaiting maintainer` for an escalation. Where another pull request holds the record, as on a
+promotion, the answer names it. For every other finding, quote it with its `file:line` anchor and enough of the reviewer's
 own words to identify it. Give one bold verdict per finding: `Fixed in <SHA>`, `Disproven`,
 `No change needed`, `Deferred to <issue>`, `Listed in the body`, or `Awaiting maintainer`. An
 `Awaiting maintainer` answer leaves the finding open until a later answer records the
@@ -479,11 +584,12 @@ body. Then post one `--ack <key>=<outcome>` per key, the outcome following the v
 `Fixed in <SHA>` is `fixed`, `Disproven` and `No change needed` are `declined`, and `Deferred to
 <issue>` is `filed`. `Listed in the body` is `listed`, or `dropped` for a line under `Dropped
 findings`. `Awaiting maintainer` has no outcome, so a key holding such a finding takes no
-`--ack` until the maintainer decides. The record counts only from an owner, member, or
+`--ack` until the maintainer decides. A `REVIEWER OUTPUT NOTED` key for a part Merge Gate
+item 4's lead bullet covers takes no `--ack` until the maintainer answers, per Merge Gate item 4. The record counts only from an owner, member, or
 collaborator. Code checks that each item carries an outcome, never that the outcome is right,
 which stays this section's.
 **Read every round, not only the head.** A suppressed finding does not retire when a later push
-supersedes it, it just stops showing up in a head-scoped query while still unanswered. Post the answer with `uv run --no-project --script scripts/pr_review.py comment <number> --repo <owner>/<repo> --ack <key>=<outcome> --body <text>`
+supersedes it, it just stops showing up in a head-scoped query while still unanswered. Post the answer with `uv run --no-project --script scripts/pr_review.py comment "<number>" --repo "<owner>/<repo>" --ack "<key>=<outcome>" --body "<text>"`
 from a hub checkout. Do not use a provider connector or reconstruct the GitHub mutation.
 
 ## Escalate to the maintainer when
@@ -494,7 +600,14 @@ from a hub checkout. Do not use a provider connector or reconstruct the GitHub m
 - A finding is judged real but should not be fixed. That decision is never the agent's alone.
 - An architectural redesign is proposed rather than a bug fix.
 - An item in a part the digest prints under `UNPLACED ON THE HEAD` cannot be told to be a finding
-  or not. Quote its raw text in the escalation.
+  or not. Quote its raw text in the escalation, unless its part holds observed data, which
+  the escalation names by kind only.
+- A part that Merge Gate item 4's lead bullet covers holds observed data while its hold or key
+  still stands. The escalation names the repository, the pull request, and the kind of data, and nothing finer.
+- A finding shows observed data in a public repository's pushed history, or in a carrying
+  repository's copy of hub-authored text, per outcome 4's observed-data bullet. The escalation
+  names the repository and the kind of data. In any mode, it and any issue, comment, or answer
+  it writes name no commit, file, line, or value. They quote none of the reviewer's words.
 
 An agent that cannot reach the maintainer directly escalates to whoever dispatched it and stops
 that unit of work there. A dispatched subagent is the ordinary case. Such an agent never substitutes its own
@@ -519,5 +632,4 @@ answer after it reads the PR node ID. `merge` squash-merges a feature pull reque
 words instead of a line number a fix push can move. It resolves the thread only when `--resolve`
 is given. A finding posted twice on one file, as two threads with the same text, is answered with
 `--all-identical`, which the refusal names. The repository's
-`.github/copilot-instructions.md` bootstraps Copilot into the `fleet-code-review` skill and its stable
-coverage marker. Do not reconstruct the API operations by hand.
+`.github/copilot-instructions.md` bootstraps Copilot into the `fleet-code-review` skill. Do not reconstruct the API operations by hand.
