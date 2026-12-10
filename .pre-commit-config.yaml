@@ -1,0 +1,18 @@
+# Local pre-commit (pre-commit.com) for this repo, which holds no Python and no .NET project, so it runs only the two doc gates every repo owes.
+# Copied from the hub's catalog/snippets/pre-commit/.pre-commit-config.yaml with its Python hooks dropped, beside hub_fetch_run.py at the repo root.
+# Install once with `uv tool install pre-commit`, then enable it per clone with `python3 hub_fetch_run.py scripts/enable_hooks.py`.
+# The gates fetch their scripts fresh from ptr727/ProjectTemplate's `main` branch via hub_fetch_run.py, rather than vendoring or pinning a copy.
+# A fetch failure fails the commit, and it never silently skips the gate.
+repos:
+  - repo: local
+    hooks:
+      - id: prose-gate
+        name: prose/comment-style gate (diff-scoped, fetched fresh from ProjectTemplate@main)
+        entry: uv run --no-project python hub_fetch_run.py .github/actions/prose-gate/prose_lint.py --skip-generated --diff-commit --
+        language: system
+        require_serial: true
+      - id: eol-gate
+        name: line-ending consistency gate (fetched fresh from ProjectTemplate@main)
+        entry: uv run --no-project python hub_fetch_run.py .github/actions/repo-gate/repo_gate.py --check eol
+        language: system
+        pass_filenames: false

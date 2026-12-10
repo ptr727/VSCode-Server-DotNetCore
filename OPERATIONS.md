@@ -4,7 +4,7 @@ How this repository is run day to day. [`WORKFLOW.md`](./WORKFLOW.md) is the CI/
 
 ## Local Verification
 
-This repo compiles nothing, so it has no clean-compile task. The gate is the document lint set plus a Docker smoke build of the image, and it reports clean before a commit. The `Lint: All` VS Code task in [`.vscode/tasks.json`](./.vscode/tasks.json) runs the lint set from the official images, which needs no local Node or Go install. The commands below are written for a POSIX shell or PowerShell, since `cmd.exe` expands neither `$PWD` nor the quoted glob:
+This repo compiles nothing, so it has no clean-compile task. The gate is the document lint set plus a Docker smoke build of the image, and it reports clean before a commit. The `Lint: All` VS Code task in [`.vscode/tasks.json`](./.vscode/tasks.json) runs the lint set. Each task fetches its script from the hub through `hub_fetch_run.py`, so it needs `python3` (`py -3` on Windows), `uv`, and network access to GitHub. The lint tools run from the official images and need no local Node or Go install. The `Lint: Prose` task scans the whole tree and stays out of `Lint: All`, since the tree holds older prose findings. The commands below run the same tools directly. They are written for a POSIX shell or PowerShell, since `cmd.exe` expands neither `$PWD` nor the quoted glob:
 
 ```shell
 docker run --rm -v "$PWD":/work -w /work davidanson/markdownlint-cli2 '**/*.md'
