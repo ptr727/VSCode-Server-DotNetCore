@@ -1,40 +1,105 @@
 {
-    // VS Code tasks. Lint group - the local full doc-lint surface: the same tools and scope as the CI lint set
-    // (these run Docker at :latest, so versions can drift from CI's pinned actions). Run on demand. Every repo
-    // carries these. This repo has no compiled language, so there is no build or clean group.
+    // VS Code tasks for the Lint group.
+    // This repo has no compiled language, so there is no build or clean group.
+    // It holds no shell or PowerShell script, so it has no ShellCheck, shfmt, or PSScriptAnalyzer task.
     "version": "2.0.0",
     "tasks": [
+        // Lint group, run on demand.
+        // The EditorConfig, Workflows, Markdown, and Spelling tasks go through the hub's scripts/docker_lint.py, fetched by hub_fetch_run.py.
+        // Each container therefore sees a read-only snapshot of the tracked and unignored files, with no network.
+        // Broad live spell-checking is the cspell extension's job.
+        // A pre-commit hook that carries the doc gates already runs the prose gate diff-scoped and the EOL configuration check.
+        // Lint: Prose below adds the prose gate in whole-repo mode, and Lint: EOL runs the EOL configuration check on demand.
+        // Lint: All leaves Lint: Prose out, since the whole tree still holds prose findings older than this change.
         {
             "label": "Lint: EditorConfig",
             "type": "process",
-            "command": "docker",
-            "args": [ "run", "--rm", "--pull=always", "-v", "${workspaceFolder}:/check", "-w", "/check", "ghcr.io/editorconfig-checker/editorconfig-checker:latest" ],
+            "command": "python3",
+            "args": [ "${workspaceFolder}/hub_fetch_run.py", "scripts/docker_lint.py", "--linter", "editorconfig-checker" ],
+            "windows": {
+                "command": "py",
+                "args": [ "-3", "${workspaceFolder}/hub_fetch_run.py", "scripts/docker_lint.py", "--linter", "editorconfig-checker" ]
+            },
             "problemMatcher": [],
-            "presentation": { "showReuseMessage": false, "clear": false }
+            "presentation": {
+                "showReuseMessage": false,
+                "clear": false
+            }
         },
         {
             "label": "Lint: Workflows",
             "type": "process",
-            "command": "docker",
-            "args": [ "run", "--rm", "--pull=always", "-v", "${workspaceFolder}:/repo", "-w", "/repo", "rhysd/actionlint:latest", "-color" ],
+            "command": "python3",
+            "args": [ "${workspaceFolder}/hub_fetch_run.py", "scripts/docker_lint.py", "--linter", "actionlint" ],
+            "windows": {
+                "command": "py",
+                "args": [ "-3", "${workspaceFolder}/hub_fetch_run.py", "scripts/docker_lint.py", "--linter", "actionlint" ]
+            },
             "problemMatcher": [],
-            "presentation": { "showReuseMessage": false, "clear": false }
+            "presentation": {
+                "showReuseMessage": false,
+                "clear": false
+            }
         },
         {
             "label": "Lint: Markdown",
             "type": "process",
-            "command": "docker",
-            "args": [ "run", "--rm", "--pull=always", "-v", "${workspaceFolder}:/workdir", "-w", "/workdir", "davidanson/markdownlint-cli2:latest", "**/*.md" ],
+            "command": "python3",
+            "args": [ "${workspaceFolder}/hub_fetch_run.py", "scripts/docker_lint.py", "--linter", "markdownlint" ],
+            "windows": {
+                "command": "py",
+                "args": [ "-3", "${workspaceFolder}/hub_fetch_run.py", "scripts/docker_lint.py", "--linter", "markdownlint" ]
+            },
             "problemMatcher": [],
-            "presentation": { "showReuseMessage": false, "clear": false }
+            "presentation": {
+                "showReuseMessage": false,
+                "clear": false
+            }
         },
         {
             "label": "Lint: Spelling",
             "type": "process",
-            "command": "docker",
-            "args": [ "run", "--rm", "--pull=always", "-v", "${workspaceFolder}:/workdir", "-w", "/workdir", "ghcr.io/streetsidesoftware/cspell:latest", "--no-progress", "README.md", "HISTORY.md" ],
+            "command": "python3",
+            "args": [ "${workspaceFolder}/hub_fetch_run.py", "scripts/docker_lint.py", "--linter", "cspell" ],
+            "windows": {
+                "command": "py",
+                "args": [ "-3", "${workspaceFolder}/hub_fetch_run.py", "scripts/docker_lint.py", "--linter", "cspell" ]
+            },
             "problemMatcher": [],
-            "presentation": { "showReuseMessage": false, "clear": false }
+            "presentation": {
+                "showReuseMessage": false,
+                "clear": false
+            }
+        },
+        {
+            "label": "Lint: Prose",
+            "type": "process",
+            "command": "python3",
+            "args": [ "${workspaceFolder}/hub_fetch_run.py", ".github/actions/prose-gate/prose_lint.py", "." ],
+            "windows": {
+                "command": "py",
+                "args": [ "-3", "${workspaceFolder}/hub_fetch_run.py", ".github/actions/prose-gate/prose_lint.py", "." ]
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "showReuseMessage": false,
+                "clear": false
+            }
+        },
+        {
+            "label": "Lint: EOL",
+            "type": "process",
+            "command": "python3",
+            "args": [ "${workspaceFolder}/hub_fetch_run.py", ".github/actions/repo-gate/repo_gate.py", "--check", "eol" ],
+            "windows": {
+                "command": "py",
+                "args": [ "-3", "${workspaceFolder}/hub_fetch_run.py", ".github/actions/repo-gate/repo_gate.py", "--check", "eol" ]
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "showReuseMessage": false,
+                "clear": false
+            }
         },
         {
             "label": "Lint: All",
@@ -43,7 +108,8 @@
                 "Lint: EditorConfig",
                 "Lint: Workflows",
                 "Lint: Markdown",
-                "Lint: Spelling"
+                "Lint: Spelling",
+                "Lint: EOL"
             ],
             "problemMatcher": []
         }
