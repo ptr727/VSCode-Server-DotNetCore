@@ -10,6 +10,7 @@
         // Broad live spell-checking is the cspell extension's job.
         // A pre-commit hook that carries the doc gates already runs the prose gate diff-scoped and the EOL configuration check.
         // Lint: Prose below adds the prose gate in whole-repo mode, and Lint: EOL runs the EOL configuration check on demand.
+        // Lint: All leaves Lint: Prose out, since the whole tree still holds prose findings older than this change.
         {
             "label": "Lint: EditorConfig",
             "type": "process",
@@ -108,8 +109,7 @@
                 "Lint: Workflows",
                 "Lint: Markdown",
                 "Lint: Spelling",
-                "Lint: EOL",
-                "Lint: Prose"
+                "Lint: EOL"
             ],
             "problemMatcher": []
         }
