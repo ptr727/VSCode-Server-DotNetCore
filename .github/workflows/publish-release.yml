@@ -1,7 +1,8 @@
 name: Publish project release action
 
-# Thin caller: the release chain is the hub's reusable build-release-task.yml, which every release repo reaches rather than carries.
+# Publishing model: scheduled.
 # Merges do not publish: the weekly schedule rebuilds main to pick up base-image updates, and a dispatch publishes the branch it runs from.
+# Thin caller: the release chain is the hub's reusable build-release-task.yml, which every release repo reaches rather than carries.
 on:
   workflow_dispatch:
   schedule:
@@ -19,7 +20,7 @@ jobs:
   # Single source of the release-gate decision (publish or not, stable or not), reused by every job below.
   plan:
     name: Plan release job
-    uses: ptr727/ProjectTemplate/.github/workflows/publish-plan-task.yml@40269051daea8d7dbfb09fc9891e063821f34b74 # 2.0.1740
+    uses: ptr727/ProjectTemplate/.github/workflows/publish-plan-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     with:
       event_name: ${{ github.event_name }}
       actor: ${{ github.actor }}
@@ -30,15 +31,16 @@ jobs:
     name: Validate job
     needs: [plan]
     if: ${{ needs.plan.outputs.publish == 'true' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@40269051daea8d7dbfb09fc9891e063821f34b74 # 2.0.1740
+    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     permissions:
       contents: read
+      pull-requests: read
 
   publish:
     name: Publish project release job
     needs: [plan, validate]
     if: ${{ needs.plan.outputs.publish == 'true' && needs.validate.result == 'success' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@40269051daea8d7dbfb09fc9891e063821f34b74 # 2.0.1740
+    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     permissions:
       contents: write
       actions: write
@@ -63,7 +65,7 @@ jobs:
     name: Publish Docker Hub readme job
     needs: [plan, publish]
     if: ${{ needs.plan.outputs.publish == 'true' && needs.publish.result == 'success' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/publish-docker-readme-task.yml@40269051daea8d7dbfb09fc9891e063821f34b74 # 2.0.1740
+    uses: ptr727/ProjectTemplate/.github/workflows/publish-docker-readme-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     permissions:
       contents: read
     secrets:
