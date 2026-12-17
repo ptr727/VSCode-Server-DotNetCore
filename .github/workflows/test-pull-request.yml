@@ -41,16 +41,17 @@ jobs:
 
   validate:
     name: Validate job
-    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@40269051daea8d7dbfb09fc9891e063821f34b74 # 2.0.1740
+    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     permissions:
       contents: read
+      pull-requests: read
 
   # Never publishes and never pushes: smoke builds linux/amd64 only.
   smoke-build:
     name: Smoke build job
     needs: [changes]
     if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.release == 'true'
-    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@40269051daea8d7dbfb09fc9891e063821f34b74 # 2.0.1740
+    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     permissions:
       contents: read
     # The task logs in to Docker Hub on every build for the higher rate limit.
