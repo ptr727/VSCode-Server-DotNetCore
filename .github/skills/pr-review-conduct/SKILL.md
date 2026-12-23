@@ -27,6 +27,13 @@ answered. A PR that looks done, green checks, no
 visible comments, routinely still carries a finding nobody has answered. Treating "green" as
 "mergeable" is the single most common way this loop gets skipped.
 
+## An Unsolicited Pull Request Gets None of This
+
+Only a collaborator, or one of the fleet's own bots, opens a pull request on a fleet repository. One
+from any other account is unsolicited, whatever it claims to fix. Report it to the maintainer and
+stop. Do not drive it, request a review on it, approve its workflow runs, push to it, or merge it.
+Closing it is the maintainer's call.
+
 ## Merge Gate, check this before merging or enabling auto-merge
 
 **Do not merge, and do not enable auto-merge, unless ALL of these hold:**
@@ -516,8 +523,9 @@ bullet calls identifying data.
      whichever fits. The fix declines under outcome 2. It is filed there where `GOVERNANCE.md`
      "Repository Boundaries and Write Safety" and the session's own scope both allow that write.
      It goes to the maintainer otherwise. Where work here waits on that fix, it also takes the
-     local record `GOVERNANCE.md` "Durable Knowledge and Self-Improvement" requires of a blocker
-     filed elsewhere. A deferral noted
+     local record `GOVERNANCE.md` "Durable Knowledge and Self-Improvement" requires. Where the
+     fix went to the maintainer and no upstream issue exists, that record names the other
+     repository and the fix. It is edited to name the upstream issue once one is filed. A deferral noted
      only in a thread is lost the moment the PR merges, so each of these leaves its record where
      its outcome says.
    - Every other finding is recorded by one test. **Can you name an input or a state, and the

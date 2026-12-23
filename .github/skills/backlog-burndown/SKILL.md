@@ -329,8 +329,11 @@ for, and it binds harder than any throughput target.
   that set from the assignments and outcomes its working notes hold, per "Run State". A refill
   planner's brief names the groups in it. A claim comment alone cannot say, since a merged group's cleanup
   leaves its claim reading like one whose worker has yet to start.
-  `gh pr list --state open --limit 1000 --json number,baseRefName,headRefName,isCrossRepository --jq '.[] | select(.headRefName != "develop" or .baseRefName != "main" or .isCrossRepository) | .number'`
-  lists the open pull requests, its filter applying the promotion exclusion below.
+  `gh pr list --state open --limit 1000 --json number,baseRefName,headRefName,isCrossRepository --jq '.[] | select((.isCrossRepository | not) and (.headRefName != "develop" or .baseRefName != "main")) | .number'`
+  lists the open pull requests, its filter applying the promotion exclusion below. It leaves out a
+  pull request from a fork too. That one is unsolicited, per `GOVERNANCE.md` "PR Review Etiquette",
+  so it holds no file and is reported to the maintainer instead.
+  `gh pr list --state open --limit 1000 --json url,isCrossRepository --jq '.[] | select(.isCrossRepository) | .url'` lists those.
   `gh api "repos/<owner>/<repo>/pulls/<number>/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)'`
   then reads each one's files, unquoted. It lists a rename's previous path beside its new one,
   where `gh pr diff --name-only` lists the new path alone. `git worktree list` reports the
@@ -1065,7 +1068,7 @@ it would reverse. The maintainer often takes the recommendation as offered, so a
 can reverse a rule nobody read.
 
 These are not reasons an issue needs the maintainer, and a report never counts them as such. An
-issue that is `blocked` on another issue waits on that issue. One that needs a platform, by the
+issue that is `blocked` waits on what its body names. One that needs a platform, by the
 test `session-handoff` "The Chain" states, waits on that platform's lane. One whose remaining work
 lies wholly in another repository under the same owner waits on work there. One that another group
 or pull request holds waits on that work. One carrying `canonical-sweep` belongs to the workflow
@@ -1103,7 +1106,7 @@ subagents and holds only what they return.
    `decision`. It comments the question there, unless the issue already carries the label. Any
    option it offers first passes the rule-text check "Needs the Maintainer" states. It
    returns the round plan: each group's issues, branch, claimed files, and tier, then each held-back
-   issue with its reason. It also names each `deferred` issue it lifted. A planner stopping short of
+   issue with its reason. It also names each `deferred` issue it lifted, and each open pull request from a fork. A planner stopping short of
    a plan still returns each claim comment it wrote. A promotion fix comes first, and a group resuming parked work names the
    parked worktree.
 2. **Retire each parked worktree a resuming group names**, before dispatching its worker. Git
@@ -1293,9 +1296,10 @@ A promotion opened elsewhere, or already open when such a worker merges and not 
 missing or wrong shared git hook a worker reported, per `repo-worktree` "Preparing Git Hooks". It
 also covers an issue held back for a setting, a credential, a host, or the agent-safety tree,
 reported as needing the maintainer present. An outsider's issue awaiting acceptance is reported
-as needing the maintainer to accept it. Work in a repository under another owner is reported as
+as needing the maintainer to accept it. A pull request from a fork is reported by its URL, since closing it
+is the maintainer's call. Work in a repository under another owner is reported as
 needing the maintainer's permission for the write there. Each other reason is named as itself, never as a
-decision. Those are `blocked` on another issue, needs a platform, any other work in another
+decision. Those are `blocked`, needs a platform, any other work in another
 repository, and an owed action. They are also held by an open group or pull request, awaiting promotion, and
 `deferred`, given by count. A held promotion is named too, with each `decision` issue holding
 it. An ending that cannot dispatch a promotion worker the run owes is named too. A run ended by a dispatch failure does not attempt one, since the same harness error would meet it. A session ending on a context limit has no room to run one. The final message says that worker did not run, and names any open promotion pull request. The report gives the count of open `decision` issues and names each by number. It names `decision-triage` as where they get answered. It asks nothing.
