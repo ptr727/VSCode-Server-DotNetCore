@@ -61,7 +61,7 @@ Follow the [LinuxServer.io Code-Server][lsio-code-server-link] instructions.
 
 ## Questions or Issues
 
-Use [GitHub Discussions][discussions-link] for questions, and create a [GitHub Issue][issues-link] for problems with this image. Code-Server and base image issues belong with [LinuxServer.io][lsio-code-server-link].
+Create a [GitHub Issue][issues-link] for questions about, or problems with, this image. Code-Server and base image issues belong with [LinuxServer.io][lsio-code-server-link].
 
 ## 3rd Party Tools
 
@@ -102,7 +102,6 @@ Licensed under the [MIT License][license]\
 
 [actions-link]: https://github.com/ptr727/VSCode-Server-DotNetCore/actions
 [commits-link]: https://github.com/ptr727/VSCode-Server-DotNetCore/commits/main
-[discussions-link]: https://github.com/ptr727/VSCode-Server-DotNetCore/discussions
 [docker-hub-link]: https://hub.docker.com/r/ptr727/vscode-server-dotnetcore
 [github-link]: https://github.com/ptr727/VSCode-Server-DotNetCore
 [issues-link]: https://github.com/ptr727/VSCode-Server-DotNetCore/issues

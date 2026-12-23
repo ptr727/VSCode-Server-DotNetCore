@@ -20,7 +20,7 @@ jobs:
   # Single source of the release-gate decision (publish or not, stable or not), reused by every job below.
   plan:
     name: Plan release job
-    uses: ptr727/ProjectTemplate/.github/workflows/publish-plan-task.yml@97a67d7d0cf55d0a69bc37f78b2a8e4a38d3e2f1 # 2.0.1910
+    uses: ptr727/ProjectTemplate/.github/workflows/publish-plan-task.yml@aae843c9953a6b8fb1e43799f5101f2e5612e210 # 2.0.1930
     with:
       event_name: ${{ github.event_name }}
       actor: ${{ github.actor }}
@@ -31,7 +31,7 @@ jobs:
     name: Validate job
     needs: [plan]
     if: ${{ needs.plan.outputs.publish == 'true' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@97a67d7d0cf55d0a69bc37f78b2a8e4a38d3e2f1 # 2.0.1910
+    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@aae843c9953a6b8fb1e43799f5101f2e5612e210 # 2.0.1930
     permissions:
       contents: read
       pull-requests: read
@@ -40,7 +40,7 @@ jobs:
     name: Publish project release job
     needs: [plan, validate]
     if: ${{ needs.plan.outputs.publish == 'true' && needs.validate.result == 'success' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@97a67d7d0cf55d0a69bc37f78b2a8e4a38d3e2f1 # 2.0.1910
+    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@aae843c9953a6b8fb1e43799f5101f2e5612e210 # 2.0.1930
     permissions:
       contents: write
       actions: write
@@ -65,7 +65,7 @@ jobs:
     name: Publish Docker Hub readme job
     needs: [plan, publish]
     if: ${{ needs.plan.outputs.publish == 'true' && needs.publish.result == 'success' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/publish-docker-readme-task.yml@97a67d7d0cf55d0a69bc37f78b2a8e4a38d3e2f1 # 2.0.1910
+    uses: ptr727/ProjectTemplate/.github/workflows/publish-docker-readme-task.yml@aae843c9953a6b8fb1e43799f5101f2e5612e210 # 2.0.1930
     permissions:
       contents: read
     secrets:
