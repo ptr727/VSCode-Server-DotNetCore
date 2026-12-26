@@ -11,7 +11,7 @@ See the [GitHub README][readme-link] for installation, usage, and support, and t
 - `develop`: the current pre-release, built from `develop`, for `linux/amd64` and `linux/arm64`.
 - `X.Y.Z-g<sha>`: a specific pre-release, built from `develop`, for `linux/amd64` and `linux/arm64`.
 
-A pre-release published in 2026 may be `linux/amd64` alone.
+A tag published in 2026 or earlier may be `linux/amd64` alone.
 
 The `latest` image is rebuilt weekly. See [GitHub Releases][releases-link] for the versions.
 
