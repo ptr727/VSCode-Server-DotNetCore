@@ -42,10 +42,10 @@ See [Release History][history] for complete release notes and older versions.
 
 ## Installation
 
-Images are published for `linux/amd64` and `linux/arm64`. `linux/arm/v7` is [not supported][lsio-armhf-link] by LinuxServer.io.
+Images are published for `linux/amd64` and `linux/arm64`. A tag published in 2026 or earlier may be `linux/amd64` alone. `linux/arm/v7` is [not supported][lsio-armhf-link] by LinuxServer.io.
 
 - `latest`: the `main` branch build.
-- `develop`: the `develop` branch build, `linux/amd64` only.
+- `develop`: the `develop` branch build.
 - `X.Y.Z`: a specific `SemVer2` version, published alongside the moving tag.
 
 ```shell
