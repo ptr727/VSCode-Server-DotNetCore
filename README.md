@@ -61,7 +61,7 @@ Follow the [LinuxServer.io Code-Server][lsio-code-server-link] instructions.
 
 ## Questions or Issues
 
-Create a [GitHub Issue][issues-link] for questions about, or problems with, this image. Code-Server and base image issues belong with [LinuxServer.io][lsio-code-server-link].
+Report a bug in this image as a [GitHub Issue][issues-link]. This repository takes bug reports only. See [`CONTRIBUTING.md`][contributing] for what a report needs. Code-Server and base image issues belong with [LinuxServer.io][lsio-code-server-link].
 
 ## 3rd Party Tools
 
@@ -109,6 +109,7 @@ Licensed under the [MIT License][license]\
 
 <!-- Repo -->
 
+[contributing]: ./CONTRIBUTING.md
 [history]: ./HISTORY.md
 [license]: ./LICENSE
 
