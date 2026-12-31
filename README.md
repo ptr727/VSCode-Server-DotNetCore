@@ -17,7 +17,7 @@ The image layers the .NET SDKs onto the [LinuxServer.io Code-Server][lsio-code-s
 
 ### Releases <!-- omit from toc -->
 
-A release happens weekly on Monday, or on demand.
+The image is rebuilt and published weekly on Monday, or on demand. A GitHub release follows when the version is new.
 
 [![GitHub Release][github-release-shield]][releases-link]\
 [![GitHub Pre-Release][github-pre-release-shield]][releases-link]\
