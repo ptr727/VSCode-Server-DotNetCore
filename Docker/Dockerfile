@@ -47,7 +47,7 @@ ENV DOTNET_RUNNING_IN_CONTAINER=true \
     # No installer frontend interaction
     DEBIAN_FRONTEND=noninteractive
 
-# Prerequisites, keep up with LSIO base image, currently Ubuntu Jammy 22.04
+# Prerequisites, keep up with LSIO base image, currently Ubuntu Noble 24.04
 # https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu#dependencies
 # https://github.com/linuxserver/docker-code-server/blob/master/Dockerfile
 RUN apt-get update && apt-get upgrade -y \
