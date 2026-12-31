@@ -17,6 +17,8 @@ The image layers the .NET SDKs onto the [LinuxServer.io Code-Server][lsio-code-s
 
 ### Releases <!-- omit from toc -->
 
+A release happens weekly on Monday, or on demand.
+
 [![GitHub Release][github-release-shield]][releases-link]\
 [![GitHub Pre-Release][github-pre-release-shield]][releases-link]\
 [![Docker Latest][docker-latest-shield]][docker-hub-link]\
@@ -81,7 +83,9 @@ The third-party tools, libraries, and actions this project depends on.
 - [markdownlint-cli2][markdownlint-link]: Markdown linter.
 - [Nerdbank.GitVersioning][nbgv-link]: Version computation from git height.
 - [Paths Filter][paths-filter-link]: GitHub action that filters jobs by changed paths.
+- [pre-commit][pre-commit-link]: Git hook manager.
 - [Qodo][qodo-link]: AI code review service.
+- [uv][uv-link]: Python package and project manager.
 
 ## License
 
@@ -131,4 +135,6 @@ Licensed under the [MIT License][license]\
 [markdownlint-link]: https://github.com/DavidAnson/markdownlint-cli2
 [nbgv-link]: https://github.com/dotnet/Nerdbank.GitVersioning
 [paths-filter-link]: https://github.com/dorny/paths-filter
+[pre-commit-link]: https://pre-commit.com/
 [qodo-link]: https://www.qodo.ai/
+[uv-link]: https://docs.astral.sh/uv/
